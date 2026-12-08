@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1c1c1c;
+  --color-gold: #a66b28;
+  --color-gold-dark: #8a5820;
+  --color-gold-secondary: #c6a05b;
+  --color-gold-light: #eac778;
+  --color-muted: #595959;
+  --color-page: #f7f7f5;
+  --color-card: #ffffff;
+  --color-line: #e5e5e5;
+  --color-error: #b42318;
+  --color-success: #2f6b3a;
+
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/*
+ * Signature preview surface.
+ * The signature markup carries its own inline styles; these rules only undo
+ * Tailwind's preflight so the preview matches how email clients render it.
+ */
+.signature-surface table {
+  border-collapse: collapse;
+}
+.signature-surface img {
+  display: block;
+  max-width: none;
+}
+
+/*
+ * Dark-mode SIMULATION for the preview only. Approximates how email clients
+ * that support dark mode lighten dark text. The exported signature is never
+ * changed. Selectors match the exact colour strings emitted by
+ * src/lib/signature.ts.
+ */
+.signature-dark [style*="color:#1C1C1C"] {
+  color: #f2f2f2 !important;
+}
+.signature-dark [style*="color:#595959"] {
+  color: #c4c4c4 !important;
+}
+.signature-dark [style*="color:#A66B28"] {
+  color: #c99a52 !important;
+}
