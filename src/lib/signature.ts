@@ -99,13 +99,13 @@ export function generateSignatureHtml(data: SignatureData, { logoUrl }: Signatur
   }
   rows.push(
     infoRow(
-      `<a href="${website}" style="${linkCss(websiteStyle)}">${escapeHtml(COMPANY.websiteLabel)}</a>`,
+      `<a href="${website}" target="_blank" rel="noopener noreferrer" style="${linkCss(websiteStyle)}">${escapeHtml(COMPANY.websiteLabel)}</a>`,
       websiteStyle,
     ),
   );
 
   const { brandWidth, gap, infoWidth } = SIGNATURE_LAYOUT;
-  const wordmarkPrimary: TextStyle = { size: 13, lineHeight: 16, color: COLORS.gold, weight: "bold", letterSpacing: 2 };
+  const wordmarkPrimary: TextStyle = { size: 13, lineHeight: 16, color: COLORS.charcoal, weight: "bold", letterSpacing: 2 };
   const wordmarkSecondary: TextStyle = { size: 9, lineHeight: 12, color: COLORS.gold, letterSpacing: 2 };
   const table = `border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt`;
   const tableAttrs = `role="presentation" cellpadding="0" cellspacing="0" border="0"`;
@@ -115,7 +115,7 @@ export function generateSignatureHtml(data: SignatureData, { logoUrl }: Signatur
   const brand =
     `<table ${tableAttrs} align="center" style="${table};margin:0 auto;">` +
     `<tr><td align="center" style="padding:0 0 8px 0;text-align:center;">` +
-    `<a href="${website}" style="text-decoration:none;border:0;">` +
+    `<a href="${website}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border:0;">` +
     `<img src="${escapeHtml(logoUrl)}" width="${SIGNATURE_LOGO.width}" height="${SIGNATURE_LOGO.height}" alt="${escapeHtml(SIGNATURE_LOGO.alt)}" ` +
     `style="display:block;width:${SIGNATURE_LOGO.width}px;height:${SIGNATURE_LOGO.height}px;max-width:${SIGNATURE_LOGO.width}px;border:0;outline:none;text-decoration:none;margin:0 auto;font-family:${FONT};font-size:10px;line-height:12px;color:${COLORS.gold};" />` +
     `</a></td></tr>` +
