@@ -160,3 +160,16 @@ describe("plain text and download", () => {
     );
   });
 });
+
+describe("refinements", () => {
+  const data = toSignatureData(valid)!;
+  const html = generateSignatureHtml(data, { logoUrl: LOGO });
+  it("renders ASCENDENCE in charcoal (black)", () => {
+    expect(html).toMatch(/color:#1C1C1C;[^"]*">ASCENDENCE</);
+  });
+  it("links the website text to ascendencehealth.com in a new tab", () => {
+    expect(html).toMatch(
+      /<a href="https:\/\/ascendencehealth\.com" target="_blank" rel="noopener noreferrer" style="[^"]*">ascendencehealth\.com<\/a>/,
+    );
+  });
+});
